@@ -1,0 +1,37 @@
+name: Examples
+
+# Copies the example plugins from Rufin's default branch, where its tests keep them complete,
+# into examples/. Its push by this workflow's token starts no run of its own.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: examples
+  cancel-in-progress: true
+
+jobs:
+  examples:
+    name: Examples
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Copy Rufin's plugin-examples
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/rufin-app/rufin "$RUNNER_TEMP/rufin"
+          git -C "$RUNNER_TEMP/rufin" sparse-checkout set plugin-examples
+          rm -rf examples
+          cp -r "$RUNNER_TEMP/rufin/plugin-examples" examples
+          git add -A examples
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "examples: follow Rufin"
+            git push --quiet origin HEAD:main
+          fi

@@ -1,0 +1,78 @@
+name: Plugin check
+
+# Checks a pull request's plugins and tells it what they may reach that they could not before.
+# It runs this repository's own workflow and scripts: the pull request's files are read as data,
+# and no plugin's code runs. Its catalog is served at /pr/<number>/ until it closes.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: plugin-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PR: ${{ github.event.pull_request.number }}
+  GH_TOKEN: ${{ github.token }}
+  PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+
+jobs:
+  check:
+    name: Plugin check
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: ./.github/actions/plugin-check
+
+      - name: Fetch the pull request
+        run: git fetch --no-tags origin "+refs/pull/${PR}/head:refs/remotes/pull/head"
+
+      - name: Check its plugins
+        id: check
+        run: |
+          set +e
+          python3 ci/catalog.py check main refs/remotes/pull/head "$RUNNER_TEMP/preview" \
+            "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr/${PR}/index.json"
+          echo "failed=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Publish its catalog
+        run: 'ci/publish.sh "$RUNNER_TEMP/preview" "pr/${PR}" "preview: add pull request ${PR}"'
+
+      - name: Tell the pull request
+        run: ci/comment.sh "$PR" "$RUNNER_TEMP/comment.md"
+
+      - name: Title it by what it changes
+        run: |
+          title=$(cat "$RUNNER_TEMP/title.txt")
+          if [ "$title" != "$(gh pr view "$PR" --json title --jq .title)" ]; then
+            gh pr edit "$PR" --title "$title"
+          fi
+
+      - name: Fail when a plugin did not pass
+        if: steps.check.outputs.failed != '0'
+        run: exit 1
+
+  closed:
+    name: Remove the preview
+    if: github.event.action == 'closed'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+
+      - name: Remove its catalog
+        run: 'ci/publish.sh "" "pr/${PR}" "preview: remove pull request ${PR}"'

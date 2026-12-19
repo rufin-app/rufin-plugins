@@ -1,0 +1,15 @@
+# Where the forges this repository knows show a commit's files and what changed between two
+# commits, which a pull request's check links. A plugin can be on any git host: for one that is
+# not here, the check links the changes it serves itself.
+
+["github.com"]
+tree = "{repository}/tree/{commit}"
+compare = "{repository}/compare/{old}...{new}"
+
+["gitlab.com"]
+tree = "{repository}/-/tree/{commit}"
+compare = "{repository}/-/compare/{old}...{new}"
+
+["codeberg.org"]
+tree = "{repository}/src/commit/{commit}"
+compare = "{repository}/compare/{old}...{new}"

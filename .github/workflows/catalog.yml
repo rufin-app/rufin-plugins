@@ -1,0 +1,45 @@
+name: Plugin catalog
+
+# Publishes the catalog Rufin reads, at the root of the gh-pages branch, which GitHub Pages
+# serves. Each plugin's files stay in its author's repository. The README's table of plugins
+# follows what is listed; its push by this workflow's token starts no run of its own.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plugin-catalog
+  cancel-in-progress: true
+
+jobs:
+  catalog:
+    name: Plugin catalog
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: ./.github/actions/plugin-check
+
+      - name: Write the catalog
+        run: python3 ci/catalog.py build "$RUNNER_TEMP/catalog"
+
+      # The example plugins' recordings and pictures, served beside the catalog.
+      - name: Add the examples' media
+        run: cp -R media "$RUNNER_TEMP/catalog/media"
+
+      - name: Publish it
+        run: 'ci/publish.sh "$RUNNER_TEMP/catalog" . "catalog: update the plugins"'
+
+      - name: Keep the README's table of plugins
+        run: |
+          if ! git diff --quiet -- README.md; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "readme: list the plugins" -- README.md
+            git push --quiet origin HEAD:main
+          fi

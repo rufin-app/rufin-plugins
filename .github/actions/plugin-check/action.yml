@@ -1,0 +1,22 @@
+name: rufin-plugin-check
+description: Installs rufin-plugin-check from Rufin's repository, which reads a plugin as Rufin does.
+
+runs:
+  using: composite
+  steps:
+    - name: Find Rufin's commit
+      id: rufin
+      shell: bash
+      run: echo "commit=$(git ls-remote https://github.com/rufin-app/rufin HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+
+    - name: Keep the tool for that commit
+      id: kept
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cargo/bin/rufin-plugin-check
+        key: rufin-plugin-check-${{ steps.rufin.outputs.commit }}
+
+    - name: Build it
+      if: steps.kept.outputs.cache-hit != 'true'
+      shell: bash
+      run: cargo install --locked --git https://github.com/rufin-app/rufin --rev "${{ steps.rufin.outputs.commit }}" plugins --bin rufin-plugin-check

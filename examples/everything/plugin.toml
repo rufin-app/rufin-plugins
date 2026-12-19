@@ -1,0 +1,378 @@
+# An example of every part of a plugin: every place a plugin adds to Rufin, every kind of
+# setting, links, row actions, timers and a sign-in. Its music is public-domain recordings on
+# Wikimedia Commons, served beside the plugin catalog. Copy what you need; a real plugin adds one or two places.
+#
+# Only `id`, `name`, `version` and `level` are required. A listing in rufin-app/rufin-plugins also
+# needs `author`, `repository` and `license`.
+
+id = "example"                 # letters, digits and dashes: the plugin's one name
+name = "Example"
+version = "1.0.0"              # change it for each update; no release or tag needed
+level = 1                      # the plugin API it needs: a Rufin that knows less won't install it
+summary = "Every part of a plugin, working, to copy from"
+description = """
+Shows every place a plugin adds to Rufin, with public-domain recordings from Wikimedia Commons.
+
+Add Source offers Example, a music service of three recordings. Lyrics, covers, artist
+pictures, similar artists, tags, stations and search answer for those recordings only."""
+author = "you"
+repository = "https://github.com/you/rufin-plugin-example"
+homepage = "https://github.com/rufin-app/rufin/tree/master/plugin-examples"
+license = "0BSD"               # an SPDX expression; a listing needs a free license
+tags = []                      # lyrics, scrobbling, radio, streaming, cloud, metadata, artwork,
+                               # export, devices, video, podcasts, social, or a language code
+
+# What it adds to Rufin. Each place calls functions that main.luau returns, by their names in
+# rufin.d.luau. A plugin adds a drive or a music service, not both: see ../drive.
+[[adds]]
+place = "service"              # service.luau: a music service in Add Source
+[[adds]]
+place = "lyrics"               # lyrics.luau
+[[adds]]
+place = "covers"               # artwork.luau
+[[adds]]
+place = "artist-images"        # artwork.luau
+[[adds]]
+place = "similar-artists"      # metadata.luau
+[[adds]]
+place = "tag-lookup"           # metadata.luau
+[[adds]]
+place = "stations"             # radio.luau: a section of the Radio page
+[[adds]]
+place = "station-search"       # radio.luau: results in Add Station
+[[adds]]
+place = "search"               # search.luau
+[[adds]]
+place = "now-playing"          # events.luau
+[[adds]]
+place = "listens"              # events.luau
+[[adds]]
+place = "favorites"            # events.luau
+[[adds]]
+place = "library"              # events.luau
+[[adds]]
+place = "downloads"            # events.luau
+[[adds]]
+place = "scrobbler"            # scrobbler.luau
+[[adds]]
+place = "output"               # output.luau: a renderer in the output pickers
+
+# What it may reach. Rufin shows this before installing, and asks again when an update wants
+# more. Each is false when left out.
+[access]
+internet = ["rufin-app.github.io"] # where its recordings are; a name covers the ones under it
+any_site = false               # any site of the public internet
+library = true                 # read tracks, albums, artists, genres and favorites
+history = true                 # read what was listened to
+playlists = true               # read, make and fill playlists
+favorites = true               # set favorites and ratings
+playback = true                # see and control what plays
+# Folders and files the person picks, and server addresses they enter, are reached through
+# settings below and need nothing here.
+
+# Its settings, drawn on its page in `group`s. Each takes `key`, `kind`, `label`, and may take
+# `description`, `group` and `when`, which shows it only while another setting holds a value.
+# rufin.settings.get(key) reads one.
+
+[[setting]]
+key = "about"
+kind = "label"                 # words: fixed with `value`, or a function's with `from`
+label = "About"
+value = "Each part of this plugin shows one thing a plugin can do."
+
+[[setting]]
+key = "guide"
+kind = "link"                  # opens an https address
+label = "How to write a plugin"
+url = "https://github.com/rufin-app/rufin-plugins#readme"
+
+[[setting]]
+key = "heard"
+kind = "label"
+label = "Heard"
+from = "heard_words"           # settings.luau; asked again after rufin.settings.refresh()
+group = "Listening"
+
+[[setting]]
+key = "places"
+kind = "list"                  # a fixed list the person orders; `switches` gives each a switch
+label = "Answer in"
+description = "Where the example answers for its recordings."
+group = "Listening"
+switches = true
+choices = [
+    { value = "lyrics", label = "Lyrics" },
+    { value = "covers", label = "Covers and pictures" },
+    { value = "search", label = "Search" },
+    { value = "stations", label = "Radio" },
+]
+
+[[setting]]
+key = "summary_at"
+kind = "time"                  # a time of day; its default as "18:30"
+label = "Say what I heard at"
+group = "Listening"
+default = "21:00"
+
+[[setting]]
+key = "least"
+kind = "duration"              # seconds, with `min` and `max`
+label = "Keep tracks from"
+description = "Shorter tracks are not kept in the example's journal."
+group = "Listening"
+min = 10
+max = 600
+default = 30
+
+[[setting]]
+key = "pause_journal"
+kind = "toggle"                # on or off; `default` false when left out
+label = "Pause the journal"
+description = "The scrobbler puts listens off while this is on, and Rufin keeps them for later."
+group = "Listening"
+
+[[setting]]
+key = "genres"
+kind = "several"               # any of its choices; `default` is a list
+label = "Genres to tag"
+group = "Tags"
+choices = [
+    { value = "Classical", label = "Classical" },
+    { value = "Romantic", label = "Romantic" },
+    { value = "Impressionist", label = "Impressionist" },
+    { value = "Piano", label = "Piano" },
+]
+default = ["Classical", "Piano"]
+
+[[setting]]
+key = "server"
+kind = "server-address"        # a server the person runs; the plugin may reach it
+label = "Your own copy"
+description = "A server holding the recordings under the same names, to stream from instead."
+group = "Your server"
+
+[[setting]]
+key = "password"
+kind = "secret"                # kept sealed, never shown again
+label = "Its password"
+group = "Your server"
+
+[[setting]]
+key = "headers"
+kind = "pairs"                 # names and values the person adds
+label = "Headers"
+description = "Sent with each request to your copy."
+group = "Your server"
+name_label = "Name"
+value_label = "Value"
+
+[[setting]]
+key = "folder"
+kind = "folder"                # a folder the person picks: rufin.files and rufin.audio work in it
+label = "Export folder"
+group = "Export"
+
+[[setting]]
+key = "format"
+kind = "choice"                # one of its choices; `segments` draws them side by side
+label = "Format"
+group = "Export"
+segments = true
+default = "opus"
+choices = [
+    { value = "opus", label = "Opus" },
+    { value = "mp3", label = "MP3" },
+    { value = "flac", label = "FLAC" },
+]
+
+[[setting]]
+key = "bitrate"
+kind = "number"                # `min`, `max`, `step`, and `slider` to draw one
+label = "Bitrate"
+description = "In kbit/s."
+group = "Export"
+when = { key = "format", is = "mp3" }
+min = 96
+max = 320
+step = 32
+default = 192
+slider = true
+
+[[setting]]
+key = "naming"
+kind = "text"                  # `placeholder`, and `lines` for more than one line
+label = "File names"
+description = "{artist}, {album}, {number} and {title} are filled in."
+group = "Export"
+placeholder = "{artist}/{album}/{number} {title}"
+
+[[setting]]
+key = "progress"
+kind = "job"                   # where rufin.jobs shows work that takes a while
+label = "Export"
+group = "Export"
+
+[[setting]]
+key = "playlist"
+kind = "playlist"              # one of the library's playlists, by its id
+label = "Add to"
+description = "Where Add to Example puts rows. Left out, it makes a playlist called Example."
+group = "Playlists"
+
+[[setting]]
+key = "rating"
+kind = "number"
+label = "Rating"
+description = "What Favorite and Rate gives, in half stars."
+group = "Playlists"
+min = 1
+max = 10
+default = 8
+
+[[setting]]
+key = "source"
+kind = "choice"
+label = "Source"
+from = "source_choices"        # settings.luau answers its choices when the page opens
+group = "Tools"
+
+[[setting]]
+key = "read_again"
+kind = "button"                # runs `action`, a function of the script
+label = "Read it again"
+action = "read_again"
+group = "Tools"
+
+[[setting]]
+key = "picked"
+kind = "file"                  # a file the person picks
+label = "A file to look at"
+group = "Tools"
+
+[[setting]]
+key = "look"
+kind = "button"
+label = "Look at it"
+action = "look_at_file"
+group = "Tools"
+
+[[setting]]
+key = "try"
+kind = "button"
+label = "Try the helper calls"
+action = "try_helpers"
+group = "Tools"
+
+[[setting]]
+key = "download"
+kind = "button"
+label = "Download the recordings"
+action = "download"
+group = "Tools"
+
+[[setting]]
+key = "pretend"
+kind = "toggle"
+label = "Offer a pretend speaker"
+description = "An output that plays nothing and logs what it was asked."
+group = "Tools"
+
+[[setting]]
+key = "previous"
+kind = "button"
+label = "Previous"
+action = "previous"
+group = "Playback"
+
+[[setting]]
+key = "pause"
+kind = "button"
+label = "Pause"
+action = "pause"
+group = "Playback"
+
+[[setting]]
+key = "next"
+kind = "button"
+label = "Next"
+action = "next"
+group = "Playback"
+
+[[setting]]
+key = "restart"
+kind = "button"
+label = "From the start"
+action = "from_the_start"
+group = "Playback"
+
+[[setting]]
+key = "sign_in_way"
+kind = "choice"
+label = "Sign in with"
+group = "Account"
+default = "form"
+choices = [
+    { value = "form", label = "A form" },
+    { value = "browser", label = "The browser" },
+    { value = "code", label = "A code" },
+]
+
+# Links to a site's page for an artist, album or track, in Go to and among a page's links.
+# {artist}, {album}, {title} and the MusicBrainz ids are filled in; no script runs for them.
+[[link]]
+site = "Wikipedia"
+on = ["artist"]
+url = "https://en.wikipedia.org/wiki/{artist}"
+
+[[link]]
+site = "MusicBrainz"
+on = ["album"]
+url = "https://musicbrainz.org/release/{musicbrainz_release_id}"
+
+# Entries in a row's menu, on the kinds of rows listed. The function gets the row.
+[[action]]
+title = "Export to the export folder"
+on = ["track", "album", "artist", "playlist", "smart-playlist", "genre"]
+function = "export"
+
+[[action]]
+title = "Add to Example"
+on = ["track", "album", "playlist"]
+function = "add_to_playlist"
+
+[[action]]
+title = "Favorite and rate"
+on = ["track", "album", "artist"]
+function = "favorite_and_rate"
+
+[[action]]
+title = "Play next"
+on = ["track", "album", "artist", "playlist", "mood"]
+function = "play_next"
+
+[[action]]
+title = "Use what plays as its video"
+on = ["track"]
+function = "pair_with_playing"
+
+[[action]]
+title = "Copy the name"
+on = ["genre", "mood", "folder", "playlist-folder", "smart-playlist"]
+function = "copy_name"
+
+# Functions Rufin runs on its clock: `every` so many seconds (60 or more), `daily = "03:30"`
+# or `weekly = "mon 03:30"`. A run missed while Rufin was closed happens when it next starts.
+[[timer]]
+function = "say_what_i_heard"
+every = 900
+
+[[timer]]
+function = "tidy_journal"
+weekly = "sun 03:30"
+
+# A sign-in, run step by step by `function`. `out` signs out and `status` says who is signed
+# in; both may be left out.
+[sign_in]
+function = "sign_in"
+out = "sign_out"
+status = "signed_in_as"
