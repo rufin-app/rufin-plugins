@@ -1,0 +1,15 @@
+id = "kugou"
+name = "Kugou"
+version = "1.0.0"
+level = 1
+summary = "Lyrics timed word by word, with Chinese translations"
+author = "screwys"
+repository = "https://github.com/screwys/rufin-plugin-kugou"
+license = "GPL-3.0-or-later"
+tags = ["lyrics", "zh"]
+
+[[adds]]
+place = "lyrics"
+
+[access]
+internet = ["mobileservice.kugou.com", "lyrics.kugou.com"]

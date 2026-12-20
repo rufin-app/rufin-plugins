@@ -1,0 +1,46 @@
+{
+ "plugins": [
+  {
+   "base": "kugou/612c3a1e86b3ada2f4ce25d530e07ea4ae3bb3a8/",
+   "manifest": "id = \"kugou\"\nname = \"Kugou\"\nversion = \"1.0.0\"\nlevel = 1\nsummary = \"Lyrics timed word by word, with Chinese translations\"\nauthor = \"screwys\"\nrepository = \"https://github.com/screwys/rufin-plugin-kugou\"\nlicense = \"GPL-3.0-or-later\"\ntags = [\"lyrics\", \"zh\"]\n\n[[adds]]\nplace = \"lyrics\"\n\n[access]\ninternet = [\"mobileservice.kugou.com\", \"lyrics.kugou.com\"]\n",
+   "files": [
+    {
+     "name": "LICENSE",
+     "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+     "size": 35149
+    },
+    {
+     "name": "main.luau",
+     "sha256": "ab7a467d06b4c43a2467dc7d7f71897ea0c68ddd62c72c64385f6aae3ac09ac8",
+     "size": 10519
+    },
+    {
+     "name": "plugin.toml",
+     "sha256": "783020b2de17a60fa221d0962631bf133a4cd1eff73cc992370e1612d509a5d2",
+     "size": 350
+    }
+   ]
+  },
+  {
+   "base": "netease/3616a1e1beff9c4e6e4c0b521d58300bf2dff738/",
+   "manifest": "id = \"netease\"\nname = \"NetEase\"\nversion = \"1.0.0\"\nlevel = 1\nsummary = \"Synced lyrics, some word by word\"\nauthor = \"screwys\"\nrepository = \"https://github.com/screwys/rufin-plugin-netease\"\nlicense = \"GPL-3.0-or-later\"\n\n[[adds]]\nplace = \"lyrics\"\n\n[access]\ninternet = [\"music.163.com\"]\n",
+   "files": [
+    {
+     "name": "LICENSE",
+     "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+     "size": 35149
+    },
+    {
+     "name": "main.luau",
+     "sha256": "3ea5e9630729824cd8047346f7f6dac0a21cb10d31d7b3011a22360d73eba256",
+     "size": 8910
+    },
+    {
+     "name": "plugin.toml",
+     "sha256": "cff7cbca37d176b74258c4c0f4459a237437b983ef566a220f5a71e64ff733c4",
+     "size": 282
+    }
+   ]
+  }
+ ]
+}
