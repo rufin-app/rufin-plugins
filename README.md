@@ -43,6 +43,7 @@ id = "example"             # letters, digits and dashes; the plugin's one name
 name = "Example"
 version = "1.2.0"
 level = 1                  # the plugin API it needs; a Rufin that knows less won't install it
+                           # (Rufin's crates/plugins/levels.toml lists what each level added)
 summary = "One line for its row"
 description = """
 What it is and how to use it, in plain paragraphs. Shows on its page."""
