@@ -19,4 +19,7 @@ runs:
     - name: Build it
       if: steps.kept.outputs.cache-hit != 'true'
       shell: bash
+      # cargo install does not read Rufin's .cargo/config.toml, which sets this for Luau.
+      env:
+        LUAU_CXXFLAGS: -DLUA_USE_LONGJMP=1
       run: cargo install --locked --git https://github.com/rufin-app/rufin --rev "${{ steps.rufin.outputs.commit }}" plugins --bin rufin-plugin-check
