@@ -30,19 +30,118 @@ This table updates itself from the plugins' manifests.
 To update, bump `version` in `plugin.toml`, commit, push and press **Submit** again: it opens your
 entry with the new commit to put in it. No release or tag needed.
 
-[`examples/`](examples) holds two plugins that show every part of the plugin API, working: start
-from them, and add the folder as a source to try them. They are copied each day from Rufin's
-[`plugin-examples`](https://github.com/rufin-app/rufin/tree/master/plugin-examples), whose
-tests keep them complete.
-
 For autocomplete in your editor, point luau-lsp at
 [`rufin.d.luau`](https://github.com/rufin-app/rufin/blob/master/rufin.d.luau).
 
 ## plugin.toml
 
-[`examples/everything/plugin.toml`](examples/everything/plugin.toml) uses every key Rufin reads,
-each explained in a comment. Only `id`, `name`, `version` and `level` are required; a listing
-here also needs `author`, `repository` and `license`.
+Every key Rufin reads, in one example. Only `id`, `name`, `version` and `level` are required;
+a listing here also needs `author`, `repository` and `license`.
+
+```toml
+id = "example"             # letters, digits and dashes; the plugin's one name
+name = "Example"
+version = "1.2.0"
+level = 1                  # the plugin API it needs; a Rufin that knows less won't install it
+summary = "One line for its row"
+description = """
+What it is and how to use it, in plain paragraphs. Shows on its page."""
+author = "you"
+repository = "https://codeberg.org/you/rufin-plugin-example"
+homepage = "https://example.org"
+license = "GPL-3.0-or-later"
+tags = ["lyrics", "es"]    # see Tags below
+
+# What it adds to Rufin. Each place calls a function your main.luau returns.
+[[adds]]
+place = "lyrics"
+
+# What it may reach. Rufin shows this before installing and asks again when an update
+# wants more.
+[access]
+internet = ["example.org"] # covers api.example.org too
+any_site = false
+library = false            # read tracks, albums, artists and favorites
+history = false            # read what was listened to
+playlists = false          # read, make and fill playlists
+favorites = false          # set favorites and ratings
+playback = false           # see and control what plays
+
+# Its settings, drawn on its page. `when` shows one only while another has a value.
+[[setting]]
+key = "quality"
+kind = "choice"
+label = "Quality"
+choices = [{ value = "high", label = "High" }, { value = "low", label = "Low" }]
+default = "high"
+
+[[setting]]
+key = "token"
+kind = "secret"
+label = "Token"
+when = { key = "quality", is = "high" }
+
+# A link to a page of its site, in Go to and among a page's links.
+[[link]]
+site = "Example"
+on = ["artist", "album"]
+url = "https://example.org/{artist}/{album}"
+
+# An entry in a row's menu. The function gets the row.
+[[action]]
+title = "Send to Example"
+on = ["track", "album"]
+function = "send"
+
+# A function Rufin runs on its clock: every N seconds (60 or more), daily = "03:30",
+# or weekly = "mon 03:30".
+[[timer]]
+function = "tidy"
+daily = "03:30"
+
+# A sign-in to its service, run step by step by `function`.
+[sign_in]
+function = "sign_in"
+out = "sign_out"           # optional
+status = "signed_in_as"    # optional: who is signed in, in words
+```
+
+Places, and the function each one calls:
+
+- `lyrics`: `lyrics_search`, and `lyrics_fetch` for a result without its lyrics.
+- `scrobbler`: `scrobble`, and `scrobble_now_playing`.
+- `now-playing`, `listens`, `favorites`, `library`, `downloads`: told what happened, through
+  `now_playing`, `listened`, `favorite_changed`, `library_changed` and `download_changed`.
+- `search`: `search`, results in Search.
+- `station-search`: `station_search`, for Add Station. `stations`: a section on the Radio page.
+- `covers`: `cover`. `artist-images`: `artist_image`. `similar-artists`: `similar_artists`.
+  `tag-lookup`: `tag_search` and `tag_lookup`.
+- `source`: a drive, through `list`, `describe`, `file` or `read`, and the calls that change it.
+- `service`: a music service, through `library`, `find`, `album`, `artist`, `stream`, and
+  `favorite` and `lyrics` where it has them. A plugin adds a drive or a music service, not both.
+- `output`: renderers in the output pickers, through `outputs`, `load`, `play`, `pause`,
+  `stop`, `seek`, `volume` and `status`.
+
+[`rufin.d.luau`](https://github.com/rufin-app/rufin/blob/master/rufin.d.luau) types each of these
+and every call a script can make.
+
+Setting kinds, and the keys each takes besides `key`, `label`, `description`, `group` and `when`:
+
+- `toggle` (`default`), `text` (`default`, `placeholder`, `lines`), `secret`,
+  `server-address`, `folder`, `file`, `playlist`, `job`
+- `choice` (`choices`, `default`, `segments`, or `from` to have a function list them),
+  `several` (`choices`, `default` as a list)
+- `number` (`min`, `max`, `step`, `default`, `slider`), `duration` (`min`, `max`, `default` in
+  seconds), `time` (`default` as `"18:30"`)
+- `list` (`choices`, `switches`), `pairs` (`name_label`, `value_label`)
+- `label` (`value`, or `from`), `button` (`action`), `link` (`url`)
+
+Tags: `lyrics`, `scrobbling`, `radio`, `streaming`, `cloud`, `metadata`, `artwork`, `export`,
+`devices`, `video`, `podcasts`, `social`, or a language code such as `es` for a plugin made for
+its listeners.
+
+Other files: more `.luau` files load with `require("name")`, and `locales/<language>.json`
+translates the manifest's and the script's texts, keyed by their English.
 
 ## What belongs here
 

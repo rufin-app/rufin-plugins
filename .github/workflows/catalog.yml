@@ -29,10 +29,6 @@ jobs:
       - name: Write the catalog
         run: python3 ci/catalog.py build "$RUNNER_TEMP/catalog"
 
-      # The example plugins' recordings and pictures, served beside the catalog.
-      - name: Add the examples' media
-        run: cp -R media "$RUNNER_TEMP/catalog/media"
-
       - name: Publish it
         run: 'ci/publish.sh "$RUNNER_TEMP/catalog" . "catalog: update the plugins"'
 
