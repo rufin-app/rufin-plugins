@@ -9,6 +9,7 @@ maintainer merged it, an issue should go to the repository of the plugin.
 <!-- plugins -->
 | Plugin | Description | Tags |
 | --- | --- | --- |
+| [Auto Album Rating](https://github.com/kuscoo/rufin-plugin-auto-album-rating) | Rates each album with the average of its track ratings | Metadata |
 | [Kugou](https://github.com/screwys/rufin-plugin-kugou) | Lyrics timed word by word, with Chinese translations | Lyrics, 中文 |
 | [NetEase](https://github.com/screwys/rufin-plugin-netease) | Synced lyrics, some word by word |  |
 <!-- /plugins -->
