@@ -1,0 +1,12 @@
+{
+  "Rates each album with the average of its track ratings": "Hindab iga albumit selle lugude hinnangute keskmisega",
+  "Rates albums from 1 to 10 half stars, using the average of their rated tracks.\nThe album is updated when you rate one of its tracks in Rufin. Album ratings you\nset yourself are kept, unless you choose to replace them.": "Hindab albumeid poole tärni täpsusega hinnatud lugude keskmise põhjal.\nAlbum uueneb, kui hindad Rufinis mõnda selle lugu.\nSinu enda antud albumihinnangud jäävad alles, kui sa ei vali nende asendamist.",
+  "Update album rating": "Uuenda albumi hinnangut",
+  "Rate all albums": "Hinda kõik albumid",
+  "Also replace album ratings I set myself": "Asenda ka minu enda antud albumihinnangud",
+  "Folder for the error log": "Vealogi kaust",
+  "Copy error log": "Kopeeri vealogi",
+  "%d updated, %d unchanged, %d manual kept, %d errors": "%d uuendatud, %d muutmata, %d käsitsi antud alles, %d viga",
+  "The error log is empty": "Vealogi on tühi",
+  "Error log copied": "Vealogi kopeeritud"
+}

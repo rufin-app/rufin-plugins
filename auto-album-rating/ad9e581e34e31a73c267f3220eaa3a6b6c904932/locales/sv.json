@@ -1,0 +1,12 @@
+{
+  "Rates each album with the average of its track ratings": "Betygsätter varje album med genomsnittet av spårens betyg",
+  "Rates albums from 1 to 10 half stars, using the average of their rated tracks.\nThe album is updated when you rate one of its tracks in Rufin. Album ratings you\nset yourself are kept, unless you choose to replace them.": "Betygsätter album i halva stjärnor utifrån genomsnittet av de betygsatta spåren.\nAlbumet uppdateras när du betygsätter ett av dess spår i Rufin.\nDina egna albumbetyg behålls, om du inte väljer att ersätta dem.",
+  "Update album rating": "Uppdatera albumbetyget",
+  "Rate all albums": "Betygsätt alla album",
+  "Also replace album ratings I set myself": "Ersätt även albumbetyg jag själv har satt",
+  "Folder for the error log": "Mapp för felloggen",
+  "Copy error log": "Kopiera felloggen",
+  "%d updated, %d unchanged, %d manual kept, %d errors": "%d uppdaterade, %d oförändrade, %d manuella behållna, %d fel",
+  "The error log is empty": "Felloggen är tom",
+  "Error log copied": "Felloggen kopierad"
+}

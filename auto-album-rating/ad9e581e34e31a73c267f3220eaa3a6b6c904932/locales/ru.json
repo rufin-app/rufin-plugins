@@ -1,0 +1,12 @@
+{
+  "Rates each album with the average of its track ratings": "Оценивает каждый альбом по среднему баллу его треков",
+  "Rates albums from 1 to 10 half stars, using the average of their rated tracks.\nThe album is updated when you rate one of its tracks in Rufin. Album ratings you\nset yourself are kept, unless you choose to replace them.": "Оценивает альбомы с точностью до половины звезды по среднему баллу оценённых треков.\nАльбом обновляется, когда вы оцениваете один из его треков в Rufin.\nВаши собственные оценки альбомов сохраняются, если вы не включите их замену.",
+  "Update album rating": "Обновить оценку альбома",
+  "Rate all albums": "Оценить все альбомы",
+  "Also replace album ratings I set myself": "Заменять и мои оценки альбомов",
+  "Folder for the error log": "Папка для журнала ошибок",
+  "Copy error log": "Скопировать журнал ошибок",
+  "%d updated, %d unchanged, %d manual kept, %d errors": "Обновлено: %d, без изменений: %d, ручных сохранено: %d, ошибок: %d",
+  "The error log is empty": "Журнал ошибок пуст",
+  "Error log copied": "Журнал ошибок скопирован"
+}

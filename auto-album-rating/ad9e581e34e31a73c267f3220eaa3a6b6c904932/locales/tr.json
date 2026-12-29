@@ -1,0 +1,12 @@
+{
+  "Rates each album with the average of its track ratings": "Her albümü parçalarının puan ortalamasıyla puanlar",
+  "Rates albums from 1 to 10 half stars, using the average of their rated tracks.\nThe album is updated when you rate one of its tracks in Rufin. Album ratings you\nset yourself are kept, unless you choose to replace them.": "Albümleri, puanlanmış parçalarının ortalamasına göre yarım yıldız hassasiyetiyle puanlar.\nRufin'de bir parçasını puanladığınızda albüm güncellenir.\nDeğiştirmeyi seçmediğiniz sürece kendi verdiğiniz albüm puanları korunur.",
+  "Update album rating": "Albüm puanını güncelle",
+  "Rate all albums": "Tüm albümleri puanla",
+  "Also replace album ratings I set myself": "Kendi verdiğim albüm puanlarını da değiştir",
+  "Folder for the error log": "Hata günlüğü klasörü",
+  "Copy error log": "Hata günlüğünü kopyala",
+  "%d updated, %d unchanged, %d manual kept, %d errors": "%d güncellendi, %d değişmedi, %d elle verilen korundu, %d hata",
+  "The error log is empty": "Hata günlüğü boş",
+  "Error log copied": "Hata günlüğü kopyalandı"
+}

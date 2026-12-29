@@ -1,6 +1,82 @@
 {
  "plugins": [
   {
+   "base": "auto-album-rating/ad9e581e34e31a73c267f3220eaa3a6b6c904932/",
+   "manifest": "id = \"auto-album-rating\"\nname = \"Auto Album Rating\"\nversion = \"1.0.1\"\nlevel = 1\nsummary = \"Rates each album with the average of its track ratings\"\ndescription = \"\"\"\nRates albums from 1 to 10 half stars, using the average of their rated tracks.\nThe album is updated when you rate one of its tracks in Rufin. Album ratings you\nset yourself are kept, unless you choose to replace them.\"\"\"\nauthor = \"Kusco\"\nrepository = \"https://github.com/kuscoo/rufin-plugin-auto-album-rating\"\nlicense = \"GPL-3.0-or-later\"\ntags = [\"metadata\"]\n\n# Rufin tells the plugin when a rating or a favorite changes.\n[[adds]]\nplace = \"favorites\"\n\n[access]\nlibrary = true\nfavorites = true\n\n[[action]]\ntitle = \"Update album rating\"\non = [\"album\"]\nfunction = \"rate_album\"\n\n[[setting]]\nkey = \"rate_all\"\nkind = \"button\"\nlabel = \"Rate all albums\"\naction = \"rate_all\"\n\n[[setting]]\nkey = \"replace_manual\"\nkind = \"toggle\"\nlabel = \"Also replace album ratings I set myself\"\ndefault = false\n\n[[setting]]\nkey = \"log_folder\"\nkind = \"folder\"\nlabel = \"Folder for the error log\"\n\n[[setting]]\nkey = \"copy_log\"\nkind = \"button\"\nlabel = \"Copy error log\"\naction = \"copy_log\"\n",
+   "files": [
+    {
+     "name": "LICENSE",
+     "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+     "size": 35149
+    },
+    {
+     "name": "README.md",
+     "sha256": "a628d86a5b9e9f6452bcb25c8ecbacd79b0853e7ad05848d081d3ee30a2abc4a",
+     "size": 1844
+    },
+    {
+     "name": "locales/de.json",
+     "sha256": "70f801f4eac6e043463b156440939bdb0e63b216c271ac6bc894f4b8c1f156a1",
+     "size": 1154
+    },
+    {
+     "name": "locales/es.json",
+     "sha256": "7a89d67533204a64ca4a3a82a8be712381175402faf5d39fb0e7d241e9196d6a",
+     "size": 1173
+    },
+    {
+     "name": "locales/et.json",
+     "sha256": "4b602bb8ec4e87cc38354059c55917fd5e5cd6a96b7d5b88dc2433ce0a06888d",
+     "size": 1040
+    },
+    {
+     "name": "locales/fr.json",
+     "sha256": "f7b637e43c1a6d681d22236a5ba29d21346b61e27eb3ab357e36fa359c76d370",
+     "size": 1146
+    },
+    {
+     "name": "locales/pt.json",
+     "sha256": "ed07fde82f7486f0b7416dca88458fb2ba92861130bdd48b93cdb13c2f1e9cc7",
+     "size": 1150
+    },
+    {
+     "name": "locales/ru.json",
+     "sha256": "8ed519d3c0ef3414beb08584719a4daf73088cd7604a6f654dd3dba56acc4b8c",
+     "size": 1506
+    },
+    {
+     "name": "locales/sv.json",
+     "sha256": "b057ae758a8a5e51cc617007c49348cc0bc32da65ed00c0b137599e5ae998550",
+     "size": 1076
+    },
+    {
+     "name": "locales/tr.json",
+     "sha256": "2df9efb0a6b60bbe5cc61102e6d5331f5f36a4fb3235918200ca9cdb6969bb3e",
+     "size": 1146
+    },
+    {
+     "name": "locales/zh_Hans.json",
+     "sha256": "c9df89937b9d72a99da43d857d615e4a0168da12433ef0296bc85d94dab14a2c",
+     "size": 1066
+    },
+    {
+     "name": "locales/zh_Hant.json",
+     "sha256": "e57fb7ebf746fd8d06d8da31a9dff6cf037110a116ee5254815d3d72d04ef8d2",
+     "size": 1069
+    },
+    {
+     "name": "main.luau",
+     "sha256": "9099cc7488f782d769542374b5be79736cc86fe77b7e61d36f57b3f737fde44b",
+     "size": 5437
+    },
+    {
+     "name": "plugin.toml",
+     "sha256": "5bc928e77d8450242d2182e25f85def8ea79e4a7f9d63659bbb55adc07c5754b",
+     "size": 1123
+    }
+   ]
+  },
+  {
    "base": "kugou/612c3a1e86b3ada2f4ce25d530e07ea4ae3bb3a8/",
    "manifest": "id = \"kugou\"\nname = \"Kugou\"\nversion = \"1.0.0\"\nlevel = 1\nsummary = \"Lyrics timed word by word, with Chinese translations\"\nauthor = \"screwys\"\nrepository = \"https://github.com/screwys/rufin-plugin-kugou\"\nlicense = \"GPL-3.0-or-later\"\ntags = [\"lyrics\", \"zh\"]\n\n[[adds]]\nplace = \"lyrics\"\n\n[access]\ninternet = [\"mobileservice.kugou.com\", \"lyrics.kugou.com\"]\n",
    "files": [

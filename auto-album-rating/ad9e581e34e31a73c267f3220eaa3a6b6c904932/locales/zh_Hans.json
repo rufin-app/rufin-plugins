@@ -1,0 +1,12 @@
+{
+  "Rates each album with the average of its track ratings": "用曲目评分的平均值为每张专辑评分",
+  "Rates albums from 1 to 10 half stars, using the average of their rated tracks.\nThe album is updated when you rate one of its tracks in Rufin. Album ratings you\nset yourself are kept, unless you choose to replace them.": "根据已评分曲目的平均值为专辑评分，精确到半星。\n当你在 Rufin 中给某首曲目评分时，所属专辑会随之更新。\n你自己设置的专辑评分会保留，除非你选择替换它们。",
+  "Update album rating": "更新专辑评分",
+  "Rate all albums": "为所有专辑评分",
+  "Also replace album ratings I set myself": "同时替换我手动设置的专辑评分",
+  "Folder for the error log": "错误日志文件夹",
+  "Copy error log": "复制错误日志",
+  "%d updated, %d unchanged, %d manual kept, %d errors": "已更新 %d，未变化 %d，保留手动评分 %d，错误 %d",
+  "The error log is empty": "错误日志为空",
+  "Error log copied": "已复制错误日志"
+}

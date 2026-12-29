@@ -1,0 +1,12 @@
+{
+  "Rates each album with the average of its track ratings": "Note chaque album avec la moyenne des notes de ses pistes",
+  "Rates albums from 1 to 10 half stars, using the average of their rated tracks.\nThe album is updated when you rate one of its tracks in Rufin. Album ratings you\nset yourself are kept, unless you choose to replace them.": "Note les albums à la demi-étoile près, d'après la moyenne de leurs pistes notées.\nL'album est mis à jour quand vous notez une de ses pistes dans Rufin.\nVos propres notes d'album sont conservées, sauf si vous choisissez de les remplacer.",
+  "Update album rating": "Mettre à jour la note de l'album",
+  "Rate all albums": "Noter tous les albums",
+  "Also replace album ratings I set myself": "Remplacer aussi mes notes d'album manuelles",
+  "Folder for the error log": "Dossier du journal d'erreurs",
+  "Copy error log": "Copier le journal d'erreurs",
+  "%d updated, %d unchanged, %d manual kept, %d errors": "%d mis à jour, %d inchangés, %d manuels conservés, %d erreurs",
+  "The error log is empty": "Le journal d'erreurs est vide",
+  "Error log copied": "Journal d'erreurs copié"
+}

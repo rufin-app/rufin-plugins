@@ -1,0 +1,49 @@
+id = "auto-album-rating"
+name = "Auto Album Rating"
+version = "1.0.1"
+level = 1
+summary = "Rates each album with the average of its track ratings"
+description = """
+Rates albums from 1 to 10 half stars, using the average of their rated tracks.
+The album is updated when you rate one of its tracks in Rufin. Album ratings you
+set yourself are kept, unless you choose to replace them."""
+author = "Kusco"
+repository = "https://github.com/kuscoo/rufin-plugin-auto-album-rating"
+license = "GPL-3.0-or-later"
+tags = ["metadata"]
+
+# Rufin tells the plugin when a rating or a favorite changes.
+[[adds]]
+place = "favorites"
+
+[access]
+library = true
+favorites = true
+
+[[action]]
+title = "Update album rating"
+on = ["album"]
+function = "rate_album"
+
+[[setting]]
+key = "rate_all"
+kind = "button"
+label = "Rate all albums"
+action = "rate_all"
+
+[[setting]]
+key = "replace_manual"
+kind = "toggle"
+label = "Also replace album ratings I set myself"
+default = false
+
+[[setting]]
+key = "log_folder"
+kind = "folder"
+label = "Folder for the error log"
+
+[[setting]]
+key = "copy_log"
+kind = "button"
+label = "Copy error log"
+action = "copy_log"
